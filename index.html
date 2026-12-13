@@ -1,916 +1,1374 @@
 <!DOCTYPE html>
 <html lang="ta">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>GVR MART — பொங்கல் குலுக்கல் பரிசு | ₹50 Voucher &amp; Top 5 Mega Prizes</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
-            background: linear-gradient(180deg, #f0fdf4 0%, #fff7ed 55%, #ecfdf5 100%);
-            color: #14532d;
-        }
-        .gvr-btn-orange {
-            background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
-            color: #ffffff;
-        }
-        .gvr-btn-orange:hover {
-            background: linear-gradient(135deg, #c2410c 0%, #ea580c 100%);
-        }
-        .gvr-btn-green {
-            background: linear-gradient(135deg, #15803d 0%, #16a34a 100%);
-            color: #ffffff;
-        }
-        .gvr-btn-green:hover {
-            background: linear-gradient(135deg, #166534 0%, #15803d 100%);
-        }
-    </style>
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>கோவில் கூட்டுப் பொங்கல் 2027 — முன்பதிவு | Veera Ads & Promotions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fffdf7;
+      --surface: #ffffff;
+      --surface-warm: #fff7e6;
+      --maroon: #7a1c1c;
+      --maroon-dark: #581010;
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --text: #1f2937;
+      --text-muted: #6b7280;
+      --border: #f3e5c8;
+      --shadow: 0 8px 24px rgba(122, 28, 28, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans Tamil', 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Offer Ticker */
+    .offer-strip {
+      background: #111827;
+      color: #fde68a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .admin-quick-btn {
+      background: rgba(253, 224, 71, 0.16);
+      color: #fde047;
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .festoon {
+      height: 8px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--maroon) 0 24px,
+        var(--gold) 24px 48px,
+        var(--green) 48px 72px
+      );
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top right, #991b1b 0%, var(--maroon) 55%, var(--maroon-dark) 100%);
+      color: #fff;
+      padding: 26px 18px 34px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(254, 243, 199, 0.16);
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      color: #fef08a;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(1.48rem, 5.4vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 10px;
+      color: #fffbeb;
+    }
+    .hero h1 span { color: #fcd34d; }
+    .hero-sub {
+      font-size: 0.9rem;
+      color: #fde68a;
+      max-width: 560px;
+      margin: 0 auto 16px;
+    }
+    .event-meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto 20px;
+      max-width: 340px;
+    }
+    .cd-box {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(252, 211, 77, 0.35);
+      border-radius: 12px;
+      padding: 8px 4px;
+    }
+    .cd-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: #fcd34d;
+      display: block;
+      line-height: 1.1;
+    }
+    .cd-lbl { font-size: 0.68rem; color: #fef3c7; }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #1c0a00;
+      font-weight: 800;
+      font-size: 0.94rem;
+      padding: 13px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+    }
+    .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
+    }
+
+    .slots-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .slots-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .slots-top .highlight { color: var(--maroon); }
+    .progress-track {
+      height: 10px;
+      background: #fef3c7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 34%;
+      background: linear-gradient(90deg, var(--green), #22c55e);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .slots-note { font-size: 0.76rem; color: var(--text-muted); margin-top: 8px; }
+
+    .sec-head {
+      margin: 24px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sec-head h2 { font-size: 1.1rem; font-weight: 800; color: var(--maroon); }
+
+    .kit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .kit-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .kit-icon { font-size: 1.4rem; line-height: 1; flex-shrink: 0; }
+    .kit-title { font-size: 0.84rem; font-weight: 700; }
+    .kit-desc { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+    .take-home-banner {
+      margin-top: 12px;
+      background: var(--green-soft);
+      border: 1px solid #86efac;
+      color: #14532d;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Package Cards */
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .pkg-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .pkg-card.selected {
+      border-color: var(--maroon);
+      background: #fffaf0;
+      box-shadow: 0 6px 18px rgba(122, 28, 28, 0.12);
+    }
+    .pkg-tag {
+      position: absolute;
+      top: -10px;
+      right: 12px;
+      background: var(--maroon);
+      color: #fde68a;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .pkg-name { font-size: 0.92rem; font-weight: 800; }
+    .pkg-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 4px 0;
+    }
+    .pkg-price {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--maroon);
+    }
+    .pkg-mrp {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+    .pkg-detail { font-size: 0.74rem; color: var(--text-muted); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+    .form-control:focus { border-color: var(--maroon); }
+
+    .qty-row { display: flex; align-items: center; gap: 12px; }
+    .qty-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-warm);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--maroon);
+      cursor: pointer;
+    }
+    .qty-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      min-width: 28px;
+      text-align: center;
+    }
+
+    .donation-box {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 1.5px solid #fcd34d;
+      border-radius: 14px;
+      padding: 14px;
+      margin: 16px 0;
+    }
+    .don-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .don-title { font-size: 0.88rem; font-weight: 800; color: #92400e; }
+    .don-opt {
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: #fff;
+      color: #92400e;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #f59e0b;
+    }
+    .don-sub { font-size: 0.74rem; color: #78350f; margin-bottom: 10px; }
+    .don-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; }
+    .don-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #f59e0b;
+      background: #fff;
+      color: #92400e;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', sans-serif;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .don-chip.active { background: var(--maroon); border-color: var(--maroon); color: #fef08a; }
+
+    .summary-box {
+      background: #faf5eb;
+      border: 1px dashed #d97706;
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 16px;
+    }
+    .sum-row { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 6px; }
+    .sum-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--maroon);
+      border-top: 1px solid #e5d5b5;
+      padding-top: 8px;
+      margin-top: 6px;
+    }
+
+    .btn-wa {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #16a34a;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.28);
+    }
+
+    /* UPI QR + Token Card */
+    .payment-panel {
+      display: none;
+      margin-top: 18px;
+      background: #f0fdf4;
+      border: 2px solid #22c55e;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+    .payment-panel.show { display: block; }
+    .token-id {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #15803d;
+      margin-bottom: 8px;
+    }
+    .qr-wrap {
+      background: #fff;
+      border: 1.5px solid #bbf7d0;
+      border-radius: 14px;
+      padding: 14px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 10px auto;
+      max-width: 280px;
+      width: 100%;
+    }
+    .qr-wrap img {
+      width: 210px;
+      height: 210px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #fff;
+    }
+    .upi-pill {
+      margin-top: 10px;
+      background: #f3f4f6;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: center;
+      width: 100%;
+    }
+    .btn-mini-copy {
+      background: var(--maroon);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pay-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .btn-upi {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #1d4ed8;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 12px 16px;
+      border-radius: 11px;
+      text-decoration: none;
+    }
+    .token-lines {
+      font-size: 0.78rem;
+      color: #374151;
+      text-align: left;
+      background: #fff;
+      border: 1px solid #dcfce7;
+      border-radius: 10px;
+      padding: 10px;
+      white-space: pre-line;
+      margin-top: 10px;
+    }
+
+    /* Sponsor Card */
+    .sponsor-card {
+      margin-top: 22px;
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: center;
+    }
+    .sponsor-card h3 { font-size: 1rem; color: #fde68a; margin-bottom: 6px; }
+    .sponsor-card p { font-size: 0.8rem; color: #e0e7ff; margin-bottom: 14px; }
+    .btn-sponsor {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f59e0b;
+      color: #111827;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .rules-list {
+      list-style: none;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: grid;
+      gap: 7px;
+    }
+    .rules-list li::before { content: "✓ "; color: var(--green); font-weight: 800; }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    footer strong { color: var(--maroon); }
+    .footer-admin-link {
+      margin-top: 10px;
+      display: inline-block;
+      background: #f3f4f6;
+      color: #374151;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ADMIN MODAL */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.76);
+      z-index: 9999;
+      padding: 14px;
+      overflow-y: auto;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 560px;
+      border-radius: 18px;
+      padding: 18px;
+      margin: 14px auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .modal-top h3 { font-size: 1rem; font-weight: 800; color: var(--maroon); }
+    .btn-close {
+      background: #f3f4f6;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .admin-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .admin-note {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.74rem;
+      margin-bottom: 12px;
+    }
+    .admin-btn-row {
+      display: grid;
+      gap: 9px;
+      margin-top: 14px;
+    }
+    .btn-save {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-export {
+      background: var(--maroon);
+      color: #fde68a;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn-reset {
+      background: #f3f4f6;
+      color: #374151;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 9px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .qr-preview-thumb {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      margin-top: 6px;
+      display: none;
+    }
+
+    @media (max-width: 480px) {
+      .kit-grid, .pkg-grid, .admin-grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
-<body class="min-h-screen antialiased">
+<body>
+  <div class="offer-strip">
+    <span id="lblOfferBanner">🔥 பொங்கல் முன்பதிவு சிறப்பு சலுகை — மண் பானை முழு கிட் ₹499 மட்டுமே!</span>
+    <button type="button" class="admin-quick-btn" id="btnOpenAdminTop">⚙️ Admin</button>
+  </div>
+  <div class="festoon"></div>
 
-    <!-- Top Brand Header (GVR Green & Orange Theme) -->
-    <header class="bg-white/95 backdrop-blur border-b-2 border-orange-500/40 sticky top-0 z-40 shadow-sm">
-        <div class="max-w-4xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-3">
-                <img src="data:image/jpeg;base64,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" alt="GVR Mart Logo" class="w-12 h-12 rounded-xl object-contain border border-emerald-200 bg-white p-0.5 shadow-sm" />
-                <div>
-                    <div class="text-xl font-black tracking-tight leading-none">
-                        <span class="text-emerald-700">GVR</span> <span class="text-orange-600">MART</span>
-                    </div>
-                    <div class="text-[10px] font-extrabold tracking-wider text-emerald-800 uppercase mt-0.5">
-                        🌾 Farmer Support • Fresh Delivery
-                    </div>
-                </div>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-                <button type="button" onclick="gvrOpenPageQrModal()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-extrabold text-xs px-3 py-2 rounded-full shadow-sm transition">📱 QR Code</button>
-                <button type="button" onclick="gvrSharePage()" class="gvr-btn-orange font-extrabold text-xs px-3 py-2 rounded-full shadow-sm transition">🔗 Share</button>
-                <a href="https://wa.me/919444490414" target="_blank" rel="noopener" class="gvr-btn-green font-extrabold text-xs px-3 py-2 rounded-full shadow-sm flex items-center gap-1 transition">
-                    <span>💬 94444 90414</span>
-                </a>
-            </div>
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-badge">🌾 தைப் பொங்கல் சிறப்புப் பெருவிழா 2027</div>
+    <h1>பொங்கலோ பொங்கல்!<br /><span>கோவில் கூட்டுப் பொங்கல் விழா</span></h1>
+    <p class="hero-sub">நீங்கள் குடும்பத்துடன் வந்தால் போதும் — பானை, அடுப்பு, விறகு, அரிசி, வெல்லம், பால், கரும்பு அனைத்தும் கோவிலிலேயே நாங்கள் தயார் செய்து தருவோம்!</p>
+
+    <div class="event-meta">
+      <span class="meta-pill" id="lblTemple">🛕 ஸ்ரீ [கோவில் பெயர்] திருக்கோவில், விருகம்பாக்கம்</span>
+      <span class="meta-pill" id="lblDate">📅 ஜனவரி 14, 2027 • காலை 6:30 – 9:30</span>
+    </div>
+
+    <div class="countdown" aria-label="பொங்கல் கவுண்டவுன்">
+      <div class="cd-box"><span class="cd-num" id="cdDays">--</span><span class="cd-lbl">நாட்கள்</span></div>
+      <div class="cd-box"><span class="cd-num" id="cdHrs">--</span><span class="cd-lbl">மணி</span></div>
+      <div class="cd-box"><span class="cd-num" id="cdMin">--</span><span class="cd-lbl">நிமிடம்</span></div>
+      <div class="cd-box"><span class="cd-num" id="cdSec">--</span><span class="cd-lbl">வினாடி</span></div>
+    </div>
+
+    <div class="hero-cta-row">
+      <a href="#bookingFormSection" class="btn-primary">🏺 இப்போதே பானை முன்பதிவு செய்க</a>
+      <a href="#kitDetails" class="btn-outline-light">பானை கிட்டில் என்னென்ன?</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SLOTS TRACKER -->
+    <section class="slots-card">
+      <div class="slots-top">
+        <span id="lblSlotsHeading">🔥 முன்பதிவு நிலை (Limited 100 பானைகள்)</span>
+        <span class="highlight" id="lblSlots">34 / 100 புக் ஆகியுள்ளது</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="slotsBar"></div></div>
+      <p class="slots-note">முன்பதிவு கடைசி நாள்: <strong id="lblLastDate">ஜனவரி 10, 2027</strong>. முன்பதிவு செய்த குடும்பங்களுக்கு மட்டுமே கோவிலில் அடுப்பு &amp; கிட் ஒதுக்கப்படும்.</p>
+    </section>
+
+    <!-- KIT ITEMS -->
+    <div class="sec-head" id="kitDetails">
+      <span>🎁</span>
+      <h2>உங்கள் பொங்கல் கிட்டில் என்னென்ன இருக்கும்?</h2>
+    </div>
+    <section class="kit-grid">
+      <div class="kit-item">
+        <div class="kit-icon">🏺</div>
+        <div>
+          <div class="kit-title">அழகிய மண் பானை</div>
+          <div class="kit-desc">வர்ணம் தீட்டிய புதுப் பொங்கல் பானை + கரண்டி</div>
         </div>
-    </header>
-
-    <main class="max-w-4xl mx-auto px-4 py-6 space-y-7">
-
-        <!-- Hero Offer Banner: GVR Logo + Farmer Support + பொங்கல் குலுக்கல் பரிசு -->
-        <section class="bg-white border-2 border-emerald-600 rounded-3xl p-5 sm:p-8 text-center shadow-xl space-y-4 relative overflow-hidden">
-            <div class="flex flex-wrap items-center justify-center gap-3">
-                <img src="data:image/jpeg;base64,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" alt="GVR Mart Official Logo" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-contain border-2 border-orange-400 bg-white p-1 shadow" />
-                <div class="bg-gradient-to-br from-emerald-700 to-green-800 text-white rounded-2xl px-5 py-3.5 border-2 border-orange-400 shadow text-left space-y-1">
-                    <div class="text-lg font-black tracking-tight text-white">GVR <span class="text-orange-300">MART</span></div>
-                    <div class="text-xs font-extrabold text-emerald-100">Fresh • Fast • Door Delivery Available</div>
-                </div>
-            </div>
-
-            <div class="space-y-2">
-                <span id="gvrOfferBadge" class="inline-block bg-orange-600 text-white text-xs sm:text-sm font-black px-4 py-1.5 rounded-full shadow">
-                    🪔 பொங்கல் குலுக்கல் பரிசு • PONGAL SPECIAL
-                </span>
-                <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight text-emerald-800">
-                    ₹<span id="gvrHeroFee">50</span> <span class="text-orange-600">GVR MART</span><br>
-                    <span id="gvrOfferTitle" class="text-emerald-900 text-2xl sm:text-4xl">MEGA PRIZES VOUCHER</span>
-                </h1>
-                <p id="gvrOfferDesc" class="text-xs sm:text-sm text-slate-700 max-w-xl mx-auto leading-relaxed font-medium">
-                    ஒரு சிறிய முயற்சி... உங்களுக்கு ஒரு பெரிய Surprise! உங்கள் <strong>₹50 GVR Mart Store Voucher</strong> பெற்று, <strong>பொங்கல் குலுக்கல் பரிசு (Top 5 Mega Prizes)</strong> வெல்லும் வாய்ப்பைப் பெறுங்கள்!
-                </p>
-            </div>
-
-            <div class="pt-1">
-                <a href="#registerSection" class="inline-block gvr-btn-orange font-black text-sm px-7 py-3.5 rounded-2xl shadow-lg transition">
-                    🎁 Register &amp; Get ₹50 Pongal Coupon →
-                </a>
-            </div>
-        </section>
-
-        <!-- TOP 5 MEGA PRIZES -->
-        <section class="space-y-4">
-            <div class="text-center">
-                <span class="bg-emerald-700 text-white text-[11px] font-black px-3.5 py-1 rounded-full uppercase tracking-wider">5 Lucky Winners • 5 Amazing Surprises</span>
-                <h2 class="text-2xl sm:text-3xl font-black text-orange-600 mt-2">🏆 பொங்கல் TOP 5 MEGA PRIZES!</h2>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
-                <div class="bg-white rounded-2xl p-3.5 border-2 border-orange-500 shadow-md flex flex-col justify-between col-span-2 sm:col-span-1">
-                    <span class="inline-block mx-auto bg-orange-600 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full">1st Prize</span>
-                    <div class="my-2 text-2xl">🤳🌟</div>
-                    <div>
-                        <div class="text-xs font-black text-orange-700">Celebrity Meet &amp; Selfie</div>
-                        <div id="gvrPrize1Text" class="text-xs font-extrabold text-slate-900 mt-0.5">Actress Devayani</div>
-                        <div class="text-[9px] text-slate-500 mt-1">*Subject to celebrity confirmation</div>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl p-3.5 border-2 border-emerald-500 shadow-md flex flex-col justify-between">
-                    <span class="inline-block mx-auto bg-emerald-700 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full">2nd Prize</span>
-                    <div class="my-2 text-2xl">🪙</div>
-                    <div>
-                        <div id="gvrPrize2Text" class="text-sm font-black text-emerald-900">2 Gram Gold Coin</div>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl p-3.5 border-2 border-emerald-500 shadow-md flex flex-col justify-between">
-                    <span class="inline-block mx-auto bg-orange-500 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full">3rd Prize</span>
-                    <div class="my-2 text-2xl">📺</div>
-                    <div>
-                        <div class="text-xs font-black text-slate-900">Smart TV</div>
-                        <div id="gvrPrize3Text" class="text-sm font-black text-orange-600">Worth ₹15,000</div>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl p-3.5 border-2 border-emerald-500 shadow-md flex flex-col justify-between">
-                    <span class="inline-block mx-auto bg-emerald-700 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full">4th Prize</span>
-                    <div class="my-2 text-2xl">🎟️</div>
-                    <div>
-                        <div id="gvrPrize4Text" class="text-sm font-black text-orange-600">₹10,000</div>
-                        <div class="text-[11px] font-bold text-slate-700">GVR MART Wallet Gift Voucher</div>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl p-3.5 border-2 border-emerald-500 shadow-md flex flex-col justify-between">
-                    <span class="inline-block mx-auto bg-emerald-700 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full">5th Prize</span>
-                    <div class="my-2 text-2xl">🎟️</div>
-                    <div>
-                        <div id="gvrPrize5Text" class="text-sm font-black text-orange-600">₹5,000</div>
-                        <div class="text-[11px] font-bold text-slate-700">GVR MART Wallet Gift Voucher</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- How to Participate -->
-        <section class="bg-emerald-800 text-white rounded-3xl p-4 sm:p-5 shadow-lg border border-emerald-600">
-            <h3 class="text-center text-sm font-extrabold text-amber-300 mb-3">📋 How to Participate? (பங்கேற்கும் முறை)</h3>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center text-xs">
-                <div class="bg-emerald-900/70 rounded-2xl p-3 border border-emerald-600">
-                    <div class="font-black text-amber-300">1. Register</div>
-                    <div class="text-[11px] text-emerald-100 mt-1">பெயர் &amp; மொபைல் எண்</div>
-                </div>
-                <div class="bg-emerald-900/70 rounded-2xl p-3 border border-emerald-600">
-                    <div class="font-black text-amber-300">2. Pay ₹50 UPI</div>
-                    <div class="text-[11px] text-emerald-100 mt-1">GPay / PhonePe / Paytm</div>
-                </div>
-                <div class="bg-emerald-900/70 rounded-2xl p-3 border border-emerald-600">
-                    <div class="font-black text-amber-300">3. Get Coupon</div>
-                    <div class="text-[11px] text-emerald-100 mt-1">உடனே Coupon Code</div>
-                </div>
-                <div class="bg-emerald-900/70 rounded-2xl p-3 border border-emerald-600">
-                    <div class="font-black text-amber-300">4. WhatsApp &amp; Win</div>
-                    <div class="text-[11px] text-emerald-100 mt-1">Screenshot அனுப்பவும்</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- STEP 1: REGISTRATION FORM -->
-        <section id="registerSection" class="bg-white text-slate-900 rounded-3xl p-5 sm:p-7 shadow-xl border-2 border-orange-400 space-y-5">
-            <div id="gvrStep1Box" class="space-y-4">
-                <div class="border-b border-slate-200 pb-3">
-                    <span class="text-[11px] font-black uppercase tracking-wider text-orange-600">Step 1 of 3 • பொங்கல் குலுக்கல் பரிசு Form</span>
-                    <h2 class="text-xl sm:text-2xl font-black text-emerald-900 mt-0.5">GVR MART ₹50 Voucher Registration</h2>
-                </div>
-                <div class="space-y-3 text-sm">
-                    <div>
-                        <label class="block font-extrabold text-slate-700 mb-1">Full Name (உங்கள் பெயர்) *</label>
-                        <input type="text" id="gvrNameInput" placeholder="Enter your full name..." class="w-full rounded-xl border-2 border-slate-200 focus:border-emerald-600 px-4 py-2.5 font-semibold focus:outline-none" />
-                    </div>
-                    <div>
-                        <label class="block font-extrabold text-slate-700 mb-1">Mobile Number (மொபைல் எண்) *</label>
-                        <input type="tel" id="gvrPhoneInput" maxlength="10" placeholder="10-digit WhatsApp / Mobile number..." class="w-full rounded-xl border-2 border-slate-200 focus:border-emerald-600 px-4 py-2.5 font-semibold focus:outline-none" />
-                    </div>
-                    <div class="bg-orange-50 border border-orange-300 rounded-xl p-3 text-xs font-bold text-orange-950 flex items-center justify-between">
-                        <span>🎟️ GVR MART Pongal Promotional Voucher Fee:</span>
-                        <span id="gvrFormFee" class="text-lg font-black text-orange-600">₹50</span>
-                    </div>
-                    <button type="button" onclick="gvrGoToPayment()" class="w-full gvr-btn-orange font-black py-3.5 rounded-2xl text-sm shadow-lg transition">
-                        Submit &amp; Pay ₹50 via UPI →
-                    </button>
-                </div>
-            </div>
-
-            <!-- Step 2 View: UPI Payment -->
-            <div id="gvrStep2Box" class="hidden space-y-4">
-                <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-                    <div>
-                        <span class="text-[11px] font-black uppercase tracking-wider text-orange-600">Step 2 of 3 • UPI Payment (₹50)</span>
-                        <h2 class="text-xl font-black text-emerald-900">Complete ₹50 Payment</h2>
-                    </div>
-                    <button type="button" onclick="gvrBackToStep1()" class="text-xs font-bold text-slate-500 hover:text-slate-900 underline">← Edit Details</button>
-                </div>
-
-                <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 text-center space-y-4">
-                    <div class="inline-block bg-emerald-100 text-emerald-900 text-[11px] font-black px-3 py-1 rounded-full">🔒 100% Verified Instant Payment</div>
-                    <div class="text-xs sm:text-sm font-extrabold text-emerald-950">
-                        கீழே உள்ள பட்டனை அழுத்தி <strong><span id="gvrPayBtnFee">₹50</span></strong> செலுத்துங்கள் — Payment முடிந்ததும் தானாகவே உங்கள் <strong>Coupon &amp; Receipt Download</strong> பக்கம் ஓபன் ஆகும்!
-                    </div>
-                    <a id="gvrPgPayBtn" href="#" onclick="return gvrStartGatewayPay(event)" class="block w-full gvr-btn-green font-black py-3.5 px-4 rounded-2xl text-sm sm:text-base shadow-lg transition">
-                        💳 Pay <span id="gvrPayBtnFee2">₹50</span> Now (GPay / PhonePe / Paytm / UPI)
-                    </a>
-                    <div id="gvrPgNotSetNote" class="hidden bg-amber-50 border border-amber-300 text-amber-900 rounded-xl p-3 text-xs font-bold">
-                        ⏳ Online Payment Gateway Review-ல உள்ளது. Approved ஆனதும் <strong>🔒 Admin → 🏆 Edit Offer</strong>-ல Cashfree Payment Link-ஐ சேர்த்துடுங்க!
-                    </div>
-                    <p class="text-[11px] text-slate-500">Payment வெற்றிகரமாக முடிந்த பிறகு மட்டுமே Coupon Code உருவாகும்.</p>
-                </div>
-            </div>
-
-                        <!-- Step 3 View: Generated Coupon Receipt -->
-            <div id="gvrStep3Box" class="hidden space-y-4 text-center">
-                <div class="bg-gradient-to-br from-emerald-800 to-green-950 text-white rounded-3xl p-5 border-2 border-orange-400 space-y-3 shadow-xl">
-                    <span id="gvrStep3Badge" class="inline-block bg-orange-500 text-white text-[10px] font-black px-3 py-0.5 rounded-full uppercase">GVR MART • பொங்கல் குலுக்கல் பரிசு Receipt</span>
-                    <h3 id="gvrStep3Title" class="text-xl font-black text-amber-300">🎉 TOP 5 MEGA PRIZES COUPON</h3>
-                    <div id="gvrCouponCodeText" class="text-2xl sm:text-3xl font-mono font-black tracking-wider bg-black/35 border border-amber-400/50 rounded-2xl py-3 px-4 text-yellow-300">
-                        GVR-2026-000000
-                    </div>
-                    <div id="gvrCouponMeta" class="text-xs text-emerald-100 space-y-1"></div>
-                </div>
-
-                <canvas id="gvrReceiptCanvas" width="900" height="520" class="hidden"></canvas>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-black">
-                    <button type="button" onclick="gvrDownloadReceiptPng()" class="gvr-btn-orange py-3 px-4 rounded-2xl shadow transition">
-                        ⬇️ Save / Download Receipt (.PNG)
-                    </button>
-                    <a id="gvrWaSendBtn" href="#" target="_blank" rel="noopener" class="gvr-btn-green py-3 px-4 rounded-2xl shadow transition flex items-center justify-center gap-1.5">
-                        💬 Send Screenshot on WhatsApp (94444 90414)
-                    </a>
-                </div>
-                <p class="text-[11px] text-slate-500">உங்கள் Payment Screenshot + Receipt-ஐ WhatsApp (<strong>94444 90414</strong>) எண்ணுக்கு அனுப்பி வைக்கவும்.</p>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="border-t-2 border-orange-400/40 bg-emerald-900 text-white mt-8">
-        <div class="max-w-4xl mx-auto px-4 py-5 text-center text-xs space-y-1">
-            <div class="font-extrabold text-amber-300">GVR MART — பொங்கல் குலுக்கல் பரிசு | 🌾 Farmer Support • Fresh Delivery</div>
-            <div>WhatsApp Support: <a href="https://wa.me/919444490414" class="underline font-bold">94444 90414</a></div>
-            <div class="text-[10px] text-emerald-200/80">*Promotional store voucher &amp; Top 5 Mega Prizes subject to payment verification and store terms.</div>
-            <div class="flex flex-wrap justify-center gap-3 pt-1 text-[11px] text-emerald-100 font-semibold">
-                <button type="button" onclick="gvrOpenPolicyModal('terms')" class="hover:underline">Terms &amp; Conditions</button>
-                <span>•</span>
-                <button type="button" onclick="gvrOpenPolicyModal('privacy')" class="hover:underline">Privacy Policy</button>
-                <span>•</span>
-                <button type="button" onclick="gvrOpenPolicyModal('refund')" class="hover:underline">Refund &amp; Cancellation</button>
-                <span>•</span>
-                <button type="button" onclick="gvrOpenPolicyModal('contact')" class="hover:underline">Contact Us</button>
-            </div>
-            <div class="pt-1"><button type="button" onclick="gvrOpenAdminModal()" class="text-[11px] font-bold text-amber-300/90 hover:text-amber-200 underline">🔒 Admin</button></div>
+      </div>
+      <div class="kit-item">
+        <div class="kit-icon">🌾</div>
+        <div>
+          <div class="kit-title">பச்சரிசி, வெல்லம் &amp; பருப்பு</div>
+          <div class="kit-desc">புதுப் பச்சரிசி 500g, நாட்டு வெல்லம், பாசிப்பருப்பு</div>
         </div>
+      </div>
+      <div class="kit-item">
+        <div class="kit-icon">🥛</div>
+        <div>
+          <div class="kit-title">பால், நெய் &amp; முந்திரி</div>
+          <div class="kit-desc">பால் பாக்கெட், நெய், முந்திரி, திராட்சை, ஏலக்காய்</div>
+        </div>
+      </div>
+      <div class="kit-item">
+        <div class="kit-icon">🎋</div>
+        <div>
+          <div class="kit-title">கரும்பு &amp; மஞ்சள் கொத்து</div>
+          <div class="kit-desc">பசுமை மஞ்சள் கொத்து, கரும்பு, பூ &amp; கோலப்பொடி</div>
+        </div>
+      </div>
+      <div class="kit-item">
+        <div class="kit-icon">🔥</div>
+        <div>
+          <div class="kit-title">செங்கல் அடுப்பு &amp; விறகு</div>
+          <div class="kit-desc">தயார் நிலையில் அடுப்பு, விறகு, கற்பூரம் &amp; தீப்பெட்டி</div>
+        </div>
+      </div>
+      <div class="kit-item">
+        <div class="kit-icon">🛕</div>
+        <div>
+          <div class="kit-title">கோவில் இடம் &amp; வசதிகள்</div>
+          <div class="kit-desc">நம்பர் ஒதுக்கிய இடம், குடிநீர் &amp; சிறப்பு தீபாராதனை</div>
+        </div>
+      </div>
+    </section>
+    <div class="take-home-banner">✨ பொங்கல் வைத்த பிறகு பானையை அப்படியே உங்கள் வீட்டுக்கு எடுத்துச் செல்லலாம்!</div>
+
+    <!-- PACKAGE SELECTION & BOOKING FORM -->
+    <div class="sec-head" id="bookingFormSection">
+      <span>📝</span>
+      <h2>பானை முன்பதிவு &amp; UPI QR Payment</h2>
+    </div>
+
+    <div class="pkg-grid" role="radiogroup" aria-label="பொங்கல் கிட் தேர்வு">
+      <div class="pkg-card selected" id="cardClay" data-pkg="clay">
+        <span class="pkg-tag" id="tagClay">பிரபலம்</span>
+        <div class="pkg-name" id="nameClay">🏺 மண் பானை முழு கிட்</div>
+        <div class="pkg-price-row">
+          <span class="pkg-price" id="priceClay">₹499</span>
+          <span class="pkg-mrp" id="mrpClay">₹599</span>
+        </div>
+        <div class="pkg-detail">புது மண் பானை + அனைத்து பொங்கல் பொருட்கள் + அடுப்பு &amp; விறகு</div>
+      </div>
+      <div class="pkg-card" id="cardBrass" data-pkg="brass">
+        <span class="pkg-tag" style="background:#b45309;" id="tagBrass">ஸ்பெஷல்</span>
+        <div class="pkg-name" id="nameBrass">✨ பித்தளைப் பானை கிட்</div>
+        <div class="pkg-price-row">
+          <span class="pkg-price" id="priceBrass">₹999</span>
+          <span class="pkg-mrp" id="mrpBrass">₹1199</span>
+        </div>
+        <div class="pkg-detail">பித்தளைப் பானை + அனைத்து பொங்கல் பொருட்கள் + அடுப்பு &amp; விறகு</div>
+      </div>
+    </div>
+
+    <section class="card">
+      <form id="bookingForm" novalidate>
+        <div class="form-group">
+          <label for="custName">உங்கள் பெயர் (Full Name) *</label>
+          <input type="text" id="custName" class="form-control" placeholder="எ.கா: முருகேசன்" required />
+        </div>
+
+        <div class="form-group">
+          <label for="custPhone">WhatsApp / மொபைல் எண் *</label>
+          <input type="tel" id="custPhone" class="form-control" placeholder="10 இலக்க மொபைல் எண்" maxlength="10" required />
+        </div>
+
+        <div class="form-group">
+          <label>எத்தனை பானைகள்? (Number of Pots)</label>
+          <div class="qty-row">
+            <button type="button" class="qty-btn" id="qtyMinus">−</button>
+            <span class="qty-val" id="qtyVal">1</span>
+            <button type="button" class="qty-btn" id="qtyPlus">+</button>
+          </div>
+        </div>
+
+        <!-- OPTIONAL KOVIL ANBU DONATION -->
+        <div class="donation-box">
+          <div class="don-head">
+            <span class="don-title">🙏 கோவில் அன்பு நன்கொடை (Anbu Donation)</span>
+            <span class="don-opt">விருப்பம் மட்டும் (Optional)</span>
+          </div>
+          <p class="don-sub">கோவில் அன்னதானம் மற்றும் திருப்பணிக்காக உங்கள் விருப்பத் தொகையைச் சேர்க்கலாம். 100% கோவில் நிர்வாகத்திடம் ரசீதுடன் ஒப்படைக்கப்படும்.</p>
+          <div class="don-chips" id="donChips">
+            <button type="button" class="don-chip active" data-don="0">வேண்டாம் (₹0)</button>
+            <button type="button" class="don-chip" data-don="51">₹51</button>
+            <button type="button" class="don-chip" data-don="101">₹101</button>
+            <button type="button" class="don-chip" data-don="251">₹251</button>
+            <button type="button" class="don-chip" data-don="501">₹501</button>
+          </div>
+          <input type="number" id="customDon" class="form-control" placeholder="வேறு விருப்பத் தொகை இருந்தால் இங்கே டைப் செய்யவும் (₹)" min="0" />
+        </div>
+
+        <!-- LIVE TOTAL SUMMARY -->
+        <div class="summary-box">
+          <div class="sum-row">
+            <span id="sumKitLabel">மண் பானை முழு கிட் × 1</span>
+            <strong id="sumKitAmt">₹499</strong>
+          </div>
+          <div class="sum-row">
+            <span>கோவில் அன்பு நன்கொடை (Optional)</span>
+            <strong id="sumDonAmt">₹0</strong>
+          </div>
+          <div class="sum-total">
+            <span>மொத்தத் தொகை (Total)</span>
+            <span id="sumGrandTotal">₹499</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-wa">📲 டோக்கன் &amp; UPI QR Code பெறுக</button>
+      </form>
+
+      <!-- UPI QR CODE + WHATSAPP CONFIRMATION PANEL -->
+      <div class="payment-panel" id="paymentPanel">
+        <div class="token-id" id="tokenIdText">✅ டோக்கன் தயார்!</div>
+        <p style="font-size:0.78rem;color:#166534;">கீழே உள்ள QR Code-ஐ GPay / PhonePe / Paytm-ல் ஸ்கேன் செய்து <strong id="qrAmtText">₹499</strong> செலுத்திவிட்டு, ஸ்கிரீன்ஷாட்டை WhatsApp-ல் அனுப்புங்கள்.</p>
+
+        <div class="qr-wrap">
+          <img id="upiQrImg" src="" alt="UPI Payment QR Code" />
+          <div style="font-size:0.74rem;font-weight:700;color:#374151;margin-top:6px;" id="qrPayeeLabel">Veera Ads &amp; Promotions</div>
+          <div class="upi-pill">
+            <span id="qrUpiIdText">veeraads@upi</span>
+            <button type="button" class="btn-mini-copy" id="btnCopyUpi">Copy</button>
+          </div>
+        </div>
+
+        <div class="pay-actions">
+          <a href="#" class="btn-upi" id="btnPayUpiApp">💳 GPay / PhonePe / Paytm-ல் நேரடியாக செலுத்த</a>
+          <button type="button" class="btn-primary" id="btnOpenWa" style="width:100%;">📲 Payment ஸ்கிரீன்ஷாட் &amp; டோக்கன் WhatsApp-ல் அனுப்புக</button>
+        </div>
+
+        <div class="token-lines" id="tokenSummaryText"></div>
+      </div>
+    </section>
+
+    <!-- SPONSOR SECTION -->
+    <section class="sponsor-card">
+      <h3>📢 உள்ளூர் கடைக்காரர்களுக்கான பொங்கல் Sponsor வாய்ப்பு</h3>
+      <p id="lblSponsorDesc">100+ குடும்பங்கள் (350+ நபர்கள்) பங்கேற்கும் கோவில் பொங்கல் விழாவில் உங்கள் கடை பேனர், மைக் விளம்பரம் &amp; கிட் பிராண்டிங் — ₹1,999 முதல்!</p>
+      <button type="button" class="btn-sponsor" id="btnSponsorWa">🤝 Sponsor விவரம் அறிய (WhatsApp)</button>
+    </section>
+
+    <!-- RULES -->
+    <div class="sec-head">
+      <span>📋</span>
+      <h2>முக்கிய விதிமுறைகள்</h2>
+    </div>
+    <section class="card">
+      <ul class="rules-list">
+        <li>இது 100% பாரம்பரிய கோவில் கூட்டுப் பொங்கல் கிட் முன்பதிவு நிகழ்ச்சி (அதிர்ஷ்டக் குலுக்கல் / லாட்டரி அல்ல).</li>
+        <li>முன்பதிவு செய்தவர்கள் காலை 6:15 மணிக்கு கோவில் வளாகத்திற்கு வந்து தங்கள் டோக்கன் எண் உள்ள அடுப்பைப் பெற்றுக் கொள்ளலாம்.</li>
+        <li>பாதுகாப்பு மற்றும் தூய்மைக்கு ஏற்பாட்டாளர்களுடன் ஒத்துழைக்க வேண்டுகிறோம்.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>நிகழ்ச்சி ஒருங்கிணைப்பு: <strong>Veera Ads &amp; Promotions</strong></p>
+      <p style="margin-top:4px;">Operated by FixrService (MSME Udyam: UDYAM-TN-34-0129346) • Chennai</p>
+      <button type="button" class="footer-admin-link" id="btnOpenAdminFoot">⚙️ Admin Panel (Offer / UPI / QR Edit)</button>
     </footer>
+  </main>
 
-    <script>
-    (function () {
-        const WA_PHONE = "919444490414";
-        const PENDING_KEY = "gvr_mart_pending_reg_v1";
-        let regData = { name: "", phone: "", coupon: "", utr: "", date: "", amount: "50" };
+  <!-- ADMIN PANEL MODAL -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h3>⚙️ Admin Panel — Offer, UPI &amp; QR Edit</h3>
+        <button type="button" class="btn-close" id="btnCloseAdmin">✕</button>
+      </div>
 
-        function getLivePayCfg() {
-            const cfg = typeof window.gvrGetOfferConfig === "function" ? window.gvrGetOfferConfig() : {};
-            return {
-                pgLink: (cfg.pgLink || "").trim(),
-                fee: String(Number(cfg.fee) || 50)
-            };
-        }
-
-        function renderVerifiedReceipt(paymentRef, paidName, paidPhone, paidAmt) {
-            const rand = Math.floor(100000 + Math.random() * 900000);
-            regData.name = paidName || "Customer";
-            regData.phone = paidPhone || "-";
-            regData.amount = paidAmt || "50";
-            regData.coupon = `GVR-PONGAL-${rand}`;
-            regData.utr = paymentRef;
-            regData.date = new Date().toLocaleString("en-IN");
-
-            document.getElementById("gvrCouponCodeText").textContent = regData.coupon;
-            document.getElementById("gvrCouponMeta").innerHTML = `
-                <div><strong>Name:</strong> ${regData.name} | <strong>Mobile:</strong> ${regData.phone}</div>
-                <div><strong>Amount:</strong> ₹${regData.amount} (Verified Payment) | <strong>Ref:</strong> ${regData.utr}</div>
-                <div><strong>Date:</strong> ${regData.date}</div>
-            `;
-
-            const waMsg = `Hello GVR MART! (Pongal Offer)%0AName: ${encodeURIComponent(regData.name)}%0AMobile: ${encodeURIComponent(regData.phone)}%0ACoupon Code: ${encodeURIComponent(regData.coupon)}%0A₹${encodeURIComponent(regData.amount)} Payment ID: ${encodeURIComponent(regData.utr)}`;
-            document.getElementById("gvrWaSendBtn").href = `https://wa.me/${WA_PHONE}?text=${waMsg}`;
-
-            if (typeof window.gvrSaveVoucherToCloud === "function") {
-                window.gvrSaveVoucherToCloud({ ...regData, createdAt: new Date().toISOString() });
-            }
-            document.getElementById("gvrStep1Box").classList.add("hidden");
-            document.getElementById("gvrStep2Box").classList.add("hidden");
-            document.getElementById("gvrStep3Box").classList.remove("hidden");
-        }
-
-        window.gvrGoToPayment = function () {
-            const name = (document.getElementById("gvrNameInput")?.value || "").trim();
-            const phone = (document.getElementById("gvrPhoneInput")?.value || "").replace(/\D/g, "");
-            if (name.length < 2) return alert("Please enter your full name.");
-            if (phone.length !== 10) return alert("Please enter a valid 10-digit mobile number.");
-
-            const live = getLivePayCfg();
-            regData.name = name;
-            regData.phone = phone;
-            regData.amount = live.fee;
-
-            try {
-                localStorage.setItem(PENDING_KEY, JSON.stringify({ name, phone, amount: live.fee, ts: Date.now() }));
-            } catch (_) {}
-
-            const f1 = document.getElementById("gvrPayBtnFee");
-            const f2 = document.getElementById("gvrPayBtnFee2");
-            if (f1) f1.textContent = "₹" + live.fee;
-            if (f2) f2.textContent = "₹" + live.fee;
-
-            const btn = document.getElementById("gvrPgPayBtn");
-            const note = document.getElementById("gvrPgNotSetNote");
-            if (live.pgLink && /^https?:\/\//i.test(live.pgLink)) {
-                btn?.classList.remove("hidden");
-                note?.classList.add("hidden");
-                btn.href = live.pgLink;
-            } else {
-                btn?.classList.add("hidden");
-                note?.classList.remove("hidden");
-            }
-
-            document.getElementById("gvrStep1Box").classList.add("hidden");
-            document.getElementById("gvrStep2Box").classList.remove("hidden");
-        };
-
-        window.gvrStartGatewayPay = function (e) {
-            const live = getLivePayCfg();
-            if (!live.pgLink || !/^https?:\/\//i.test(live.pgLink)) {
-                e?.preventDefault();
-                alert("Payment Gateway Link is not configured in Admin yet.");
-                return false;
-            }
-            try {
-                localStorage.setItem(PENDING_KEY, JSON.stringify({
-                    name: regData.name,
-                    phone: regData.phone,
-                    amount: live.fee,
-                    ts: Date.now()
-                }));
-            } catch (_) {}
-            return true;
-        };
-
-        window.gvrBackToStep1 = function () {
-            document.getElementById("gvrStep2Box").classList.add("hidden");
-            document.getElementById("gvrStep1Box").classList.remove("hidden");
-        };
-
-        // Auto-detect verified Payment Gateway callback redirect on page load
-        window.addEventListener("DOMContentLoaded", function () {
-            const params = new URLSearchParams(window.location.search);
-            const rzpId = params.get("razorpay_payment_id");
-            const rzpStatus = (params.get("razorpay_payment_link_status") || "").toLowerCase();
-            const cfId = params.get("order_id") || params.get("cf_id") || params.get("payment_id");
-            const genericPaid = params.get("gvr_paid");
-
-            let verifiedRef = "";
-            if (rzpId && (!rzpStatus || rzpStatus === "paid")) {
-                verifiedRef = rzpId;
-            } else if (cfId && (params.get("status") || "").toLowerCase() !== "failed") {
-                verifiedRef = cfId;
-            } else if (genericPaid === "1" && params.get("ref")) {
-                verifiedRef = params.get("ref");
-            }
-
-            if (verifiedRef) {
-                let pending = {};
-                try {
-                    pending = JSON.parse(localStorage.getItem(PENDING_KEY) || "{}");
-                    localStorage.removeItem(PENDING_KEY);
-                } catch (_) {}
-                renderVerifiedReceipt(
-                    verifiedRef,
-                    pending.name || params.get("name") || "Verified Customer",
-                    pending.phone || params.get("phone") || "-",
-                    pending.amount || "50"
-                );
-                try {
-                    window.history.replaceState({}, document.title, window.location.pathname);
-                } catch (_) {}
-            }
-        });
-
-        window.gvrDownloadReceiptPng = function () {
-            const c = document.getElementById("gvrReceiptCanvas");
-            const ctx = c.getContext("2d");
-            const g = ctx.createLinearGradient(0, 0, 900, 520);
-            g.addColorStop(0, "#15803d"); g.addColorStop(1, "#14532d");
-            ctx.fillStyle = g; ctx.fillRect(0, 0, 900, 520);
-            ctx.strokeStyle = "#f97316"; ctx.lineWidth = 10; ctx.strokeRect(18, 18, 864, 484);
-
-            ctx.fillStyle = "#fde047"; ctx.font = "bold 34px sans-serif"; ctx.textAlign = "center";
-            ctx.fillText("GVR MART — PONGAL MEGA PRIZES VOUCHER", 450, 82);
-            ctx.fillStyle = "#fed7aa"; ctx.font = "20px sans-serif";
-            ctx.fillText("Farmer Support • Fresh • Fast • Door Delivery", 450, 118);
-
-            ctx.fillStyle = "rgba(0,0,0,0.40)"; ctx.fillRect(120, 155, 660, 95);
-            ctx.strokeStyle = "#fb923c"; ctx.lineWidth = 3; ctx.strokeRect(120, 155, 660, 95);
-            ctx.fillStyle = "#fef08a"; ctx.font = "bold 42px monospace";
-            ctx.fillText(regData.coupon, 450, 218);
-
-            ctx.fillStyle = "#ffffff"; ctx.font = "bold 24px sans-serif";
-            ctx.fillText(`Name: ${regData.name}   |   Mobile: ${regData.phone}`, 450, 305);
-            ctx.fillStyle = "#e2e8f0"; ctx.font = "20px sans-serif";
-            ctx.fillText(`Paid: ₹50 (GVR MART UPI)   |   Ref: ${regData.utr}`, 450, 350);
-            ctx.fillText(`Date: ${regData.date}`, 450, 390);
-
-            ctx.fillStyle = "#fde68a"; ctx.font = "bold 18px sans-serif";
-            ctx.fillText("WhatsApp Payment Screenshot to: 94444 90414", 450, 455);
-
-            const a = document.createElement("a");
-            a.href = c.toDataURL("image/png");
-            a.download = `${regData.coupon}_Receipt.png`;
-            a.click();
-        };
-    })();
-    </script>
-
-    <!-- Page QR Code Modal -->
-    <div id="gvrPageQrModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm items-center justify-center p-4">
-        <div class="bg-white text-slate-900 rounded-3xl max-w-xs w-full p-5 text-center space-y-3 shadow-2xl border-2 border-orange-400">
-            <div class="flex items-center justify-between">
-                <span class="font-black text-emerald-800 text-sm">📱 Scan GVR MART Page</span>
-                <button type="button" onclick="document.getElementById('gvrPageQrModal').classList.add('hidden');document.getElementById('gvrPageQrModal').classList.remove('flex');" class="font-bold text-slate-500 hover:text-slate-900">✕</button>
-            </div>
-            <div class="flex justify-center">
-                <img id="gvrPageQrImg" alt="GVR Mart Page QR Code" class="w-48 h-48 rounded-2xl border-2 border-emerald-600 p-1.5 bg-white shadow" />
-            </div>
-            <p class="text-[11px] text-slate-600 font-semibold">Scan to open GVR MART Pongal Voucher &amp; Top 5 Mega Prizes</p>
-            <div class="flex gap-2 text-xs font-black">
-                <button type="button" onclick="gvrSharePage()" class="flex-1 gvr-btn-orange py-2.5 rounded-xl">🔗 Share Link</button>
-                <a id="gvrPageQrDl" download="GVR_Mart_Page_QR.png" target="_blank" rel="noopener" class="flex-1 gvr-btn-green py-2.5 rounded-xl flex items-center justify-center">⬇️ Save QR</a>
-            </div>
+      <!-- PIN Gate -->
+      <div id="adminPinGate">
+        <p style="font-size:0.84rem;color:#4b5563;margin-bottom:10px;">Admin PIN உள்ளிடவும் (Test PIN: <strong>2027</strong>)</p>
+        <input type="password" id="adminPinInput" class="form-control" placeholder="PIN (2027)" inputmode="numeric" />
+        <div class="admin-btn-row">
+          <button type="button" class="btn-save" id="btnUnlockAdmin">🔓 Unlock Admin Panel</button>
         </div>
-    </div>
+      </div>
 
-    <script>
-    (function () {
-        window.gvrOpenPageQrModal = function () {
-            const pageUrl = window.location.href.split("#")[0];
-            const qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=" + encodeURIComponent(pageUrl);
-            const img = document.getElementById("gvrPageQrImg");
-            const dl = document.getElementById("gvrPageQrDl");
-            if (img) img.src = qrUrl;
-            if (dl) dl.href = qrUrl;
-            const m = document.getElementById("gvrPageQrModal");
-            if (m) { m.classList.remove("hidden"); m.classList.add("flex"); }
-        };
-        window.gvrSharePage = async function () {
-            const pageUrl = window.location.href.split("#")[0];
-            const text = "🪔 GVR MART பொங்கல் குலுக்கல் பரிசு! ₹50 Voucher பெற்று Top 5 Mega Prizes வெல்லுங்கள்:";
-            if (navigator.share) {
-                try { await navigator.share({ title: "GVR MART — பொங்கல் குலுக்கல் பரிசு", text, url: pageUrl }); return; } catch (_) {}
-            }
-            try {
-                await navigator.clipboard.writeText(pageUrl);
-                alert("🔗 Page link copied! Share it anywhere:\n" + pageUrl);
-            } catch (_) {
-                alert("Share link: " + pageUrl);
-            }
-        };
-    })();
-    </script>
-    <script id="gvrSourceGuard">
-    document.addEventListener("contextmenu", e => e.preventDefault());
-    document.addEventListener("keydown", e => {
-        if (e.key === "F12" || (e.ctrlKey && e.shiftKey && ["I","J","C"].includes(e.key.toUpperCase())) || (e.ctrlKey && e.key.toUpperCase() === "U")) e.preventDefault();
+      <!-- Admin Form -->
+      <div id="adminFormWrap" style="display:none;">
+        <div class="admin-note">
+          💡 இங்கே மாற்றினால் உங்கள் போனில் உடனே Save ஆகும். <strong>அனைத்து வாடிக்கையாளர்களுக்கும் Live ஆக</strong>, கீழே உள்ள <strong>"📥 Download Live index.html"</strong> பட்டனை அழுத்தி அந்த ஃபைலை GitHub / Website-ல் அப்லோட் பண்ணுங்கள்!
+        </div>
+
+        <div class="form-group">
+          <label>மேல் சலுகை வாசகம் (Top Offer Banner)</label>
+          <input type="text" id="admOffer" class="form-control" />
+        </div>
+
+        <div class="form-group">
+          <label>கோவில் பெயர் &amp; ஏரியா</label>
+          <input type="text" id="admTemple" class="form-control" />
+        </div>
+
+        <div class="admin-grid-2">
+          <div class="form-group">
+            <label>நிகழ்ச்சி தேதி &amp; நேரம்</label>
+            <input type="text" id="admDate" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label>முன்பதிவு கடைசி நாள்</label>
+            <input type="text" id="admLastDate" class="form-control" />
+          </div>
+        </div>
+
+        <div class="admin-grid-2">
+          <div class="form-group">
+            <label>மண் பானை Offer விலை (₹)</label>
+            <input type="number" id="admClayPrice" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label>மண் பானை பழைய விலை MRP (₹)</label>
+            <input type="number" id="admClayMrp" class="form-control" />
+          </div>
+        </div>
+
+        <div class="admin-grid-2">
+          <div class="form-group">
+            <label>பித்தளைப் பானை Offer விலை (₹)</label>
+            <input type="number" id="admBrassPrice" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label>பித்தளைப் பானை MRP (₹)</label>
+            <input type="number" id="admBrassMrp" class="form-control" />
+          </div>
+        </div>
+
+        <div class="admin-grid-2">
+          <div class="form-group">
+            <label>மொத்த பானைகள் (Total Slots)</label>
+            <input type="number" id="admTotalSlots" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label>புக் ஆன பானைகள் (Booked)</label>
+            <input type="number" id="admBookedSlots" class="form-control" />
+          </div>
+        </div>
+
+        <div class="admin-grid-2">
+          <div class="form-group">
+            <label>UPI ID (Auto QR உருவாகும்)</label>
+            <input type="text" id="admUpiId" class="form-control" placeholder="எ.கா: veeraads@okaxis" />
+          </div>
+          <div class="form-group">
+            <label>UPI Payee Name</label>
+            <input type="text" id="admUpiName" class="form-control" placeholder="Veera Ads & Promotions" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Custom QR Code Image (விருப்பம் — இல்லனா Auto UPI QR வரும்)</label>
+          <input type="file" id="admCustomQrFile" class="form-control" accept="image/*" />
+          <img id="admQrPreview" class="qr-preview-thumb" alt="Custom QR Preview" />
+          <button type="button" class="btn-reset" id="btnClearCustomQr" style="margin-top:6px;display:none;">✕ Remove Custom QR (Use Auto UPI QR)</button>
+        </div>
+
+        <div class="admin-grid-2">
+          <div class="form-group">
+            <label>WhatsApp நம்பர் (91 உடன்)</label>
+            <input type="tel" id="admWhatsapp" class="form-control" placeholder="919876543210" />
+          </div>
+          <div class="form-group">
+            <label>Admin PIN மாற்ற</label>
+            <input type="text" id="admPin" class="form-control" maxlength="8" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Sponsor பேனர் வாசகம்</label>
+          <input type="text" id="admSponsorDesc" class="form-control" />
+        </div>
+
+        <div class="admin-btn-row">
+          <button type="button" class="btn-save" id="btnSaveAdmin">✅ Save &amp; Preview Now</button>
+          <button type="button" class="btn-export" id="btnExportHtml">📥 Download Live index.html (Website-ல் அப்லோட் பண்ண)</button>
+          <button type="button" class="btn-reset" id="btnResetAdmin">↺ Reset to Default</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // === DEFAULT_CONFIG_START ===
+    const DEFAULT_CONFIG = {
+      offerBanner: "🔥 பொங்கல் முன்பதிவு சிறப்பு சலுகை — மண் பானை முழு கிட் ₹499 மட்டுமே!",
+      templeName: "ஸ்ரீ [கோவில் பெயர்] திருக்கோவில், விருகம்பாக்கம்",
+      eventDateText: "ஜனவரி 14, 2027 • காலை 6:30 – 9:30",
+      lastDateText: "ஜனவரி 10, 2027",
+      eventIsoDate: "2027-01-14T06:30:00+05:30",
+      clayName: "🏺 மண் பானை முழு கிட்",
+      clayPrice: 499,
+      clayMrp: 599,
+      brassName: "✨ பித்தளைப் பானை கிட்",
+      brassPrice: 999,
+      brassMrp: 1199,
+      totalSlots: 100,
+      bookedSlots: 34,
+      upiId: "veeraads@upi",
+      upiName: "Veera Ads & Promotions",
+      customQrDataUrl: "",
+      whatsappNumber: "919999999999",
+      sponsorDesc: "100+ குடும்பங்கள் (350+ நபர்கள்) பங்கேற்கும் கோவில் பொங்கல் விழாவில் உங்கள் கடை பேனர், மைக் விளம்பரம் & கிட் பிராண்டிங் — ₹1,999 முதல்!",
+      adminPin: "2027"
+    };
+    // === DEFAULT_CONFIG_END ===
+
+    const STORAGE_KEY = "veera_pongal_config_v1";
+
+    function loadConfig() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return Object.assign({}, DEFAULT_CONFIG, JSON.parse(saved));
+      } catch (_) {}
+      return Object.assign({}, DEFAULT_CONFIG);
+    }
+
+    let cfg = loadConfig();
+    let selectedPkg = "clay";
+    let qty = 1;
+    let donation = 0;
+    let lastWaUrl = "";
+    let pendingCustomQr = cfg.customQrDataUrl || "";
+
+    function applyConfigToUI() {
+      document.getElementById("lblOfferBanner").textContent = cfg.offerBanner;
+      document.getElementById("lblTemple").textContent = "🛕 " + cfg.templeName;
+      document.getElementById("lblDate").textContent = "📅 " + cfg.eventDateText;
+      document.getElementById("lblLastDate").textContent = cfg.lastDateText;
+
+      document.getElementById("lblSlotsHeading").textContent = "🔥 முன்பதிவு நிலை (Limited " + cfg.totalSlots + " பானைகள்)";
+      document.getElementById("lblSlots").textContent = cfg.bookedSlots + " / " + cfg.totalSlots + " புக் ஆகியுள்ளது";
+      const pct = cfg.totalSlots > 0 ? Math.min(100, Math.round((cfg.bookedSlots / cfg.totalSlots) * 100)) : 0;
+      document.getElementById("slotsBar").style.width = pct + "%";
+
+      document.getElementById("nameClay").textContent = cfg.clayName;
+      document.getElementById("priceClay").textContent = "₹" + cfg.clayPrice;
+      document.getElementById("mrpClay").textContent = cfg.clayMrp > cfg.clayPrice ? "₹" + cfg.clayMrp : "";
+
+      document.getElementById("nameBrass").textContent = cfg.brassName;
+      document.getElementById("priceBrass").textContent = "₹" + cfg.brassPrice;
+      document.getElementById("mrpBrass").textContent = cfg.brassMrp > cfg.brassPrice ? "₹" + cfg.brassMrp : "";
+
+      document.getElementById("lblSponsorDesc").textContent = cfg.sponsorDesc;
+      refreshSummary();
+    }
+
+    function getActivePkg() {
+      if (selectedPkg === "brass") return { label: cfg.brassName, price: Number(cfg.brassPrice) || 999 };
+      return { label: cfg.clayName, price: Number(cfg.clayPrice) || 499 };
+    }
+
+    function refreshSummary() {
+      const p = getActivePkg();
+      const kitTotal = p.price * qty;
+      const grand = kitTotal + donation;
+      document.getElementById("sumKitLabel").textContent = p.label + " × " + qty;
+      document.getElementById("sumKitAmt").textContent = "₹" + kitTotal;
+      document.getElementById("sumDonAmt").textContent = "₹" + donation;
+      document.getElementById("sumGrandTotal").textContent = "₹" + grand;
+    }
+
+    // Countdown
+    function updateCountdown() {
+      const target = new Date(cfg.eventIsoDate).getTime();
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById("cdDays").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("cdHrs").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      document.getElementById("cdMin").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      document.getElementById("cdSec").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Package selection
+    document.querySelectorAll(".pkg-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".pkg-card").forEach(c => c.classList.remove("selected"));
+        card.classList.add("selected");
+        selectedPkg = card.dataset.pkg;
+        refreshSummary();
+      });
     });
-    </script>
 
-    <!-- ==================== GVR MART ADMIN MODAL (PASSWORD PROTECTED + LOGOUT) ==================== -->
-    <div id="gvrAdminModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm items-center justify-center p-4">
-        <div class="bg-white text-slate-900 rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl border-2 border-emerald-600 text-xs max-h-[90vh] overflow-y-auto">
-            <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
-                <h3 class="text-base font-black text-emerald-900">🔐 GVR Mart Admin</h3>
-                <div class="flex items-center gap-2">
-                    <button type="button" id="gvrAdmLogoutBtn" onclick="gvrLockAdmin()" class="hidden bg-rose-50 text-rose-700 border border-rose-200 font-bold px-2.5 py-1 rounded-lg hover:bg-rose-100 text-[11px]">🔒 Logout</button>
-                    <button type="button" onclick="gvrCloseAdminModal()" class="text-slate-500 hover:text-slate-900 font-bold text-base px-1">✕</button>
-                </div>
-            </div>
+    // Quantity
+    document.getElementById("qtyMinus").addEventListener("click", () => {
+      if (qty > 1) { qty--; document.getElementById("qtyVal").textContent = qty; refreshSummary(); }
+    });
+    document.getElementById("qtyPlus").addEventListener("click", () => {
+      if (qty < 10) { qty++; document.getElementById("qtyVal").textContent = qty; refreshSummary(); }
+    });
 
-            <!-- Login Box (Always requires password) -->
-            <div id="gvrAdmLoginBox" class="space-y-3">
-                <p class="text-slate-600 font-semibold">Enter Admin Password to edit Pongal Offer &amp; Prizes:</p>
-                <input type="password" id="gvrAdmPassInput" onkeydown="if(event.key==='Enter') gvrUnlockAdmin()" placeholder="Enter Admin Password..." class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-slate-900 font-semibold" />
-                <button type="button" onclick="gvrUnlockAdmin()" class="w-full gvr-btn-green font-black py-2.5 rounded-xl shadow">🔓 Unlock Admin</button>
-            </div>
+    // Donation chips
+    const customDonInput = document.getElementById("customDon");
+    document.querySelectorAll(".don-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".don-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        donation = Number(chip.dataset.don);
+        customDonInput.value = "";
+        refreshSummary();
+      });
+    });
+    customDonInput.addEventListener("input", () => {
+      const val = Math.max(0, Math.floor(Number(customDonInput.value) || 0));
+      document.querySelectorAll(".don-chip").forEach(c => c.classList.remove("active"));
+      donation = val;
+      refreshSummary();
+    });
 
-            <!-- Unlocked Tabbed Admin Panel -->
-            <div id="gvrAdmEditBox" class="hidden space-y-3">
-                <!-- Admin Menu Buttons -->
-                <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl font-extrabold text-[11px]">
-                    <button type="button" id="gvrTabBtnVouchers" onclick="gvrSwitchAdmTab('vouchers')" class="gvr-btn-green py-2 rounded-lg">🎟️ Vouchers</button>
-                    <button type="button" id="gvrTabBtnOffer" onclick="gvrSwitchAdmTab('offer')" class="bg-white text-slate-700 py-2 rounded-lg">🏆 Edit Offer</button>
-                    <button type="button" id="gvrTabBtnPass" onclick="gvrSwitchAdmTab('pass')" class="bg-white text-slate-700 py-2 rounded-lg">🔑 Password</button>
-                </div>
+    // Booking Form Submit -> Show Dynamic UPI QR + Token
+    document.getElementById("bookingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim().replace(/\D/g, "");
+      if (!name) { alert("தயவுசெய்து உங்கள் பெயரை உள்ளிடவும்."); return; }
+      if (phone.length < 10) { alert("சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்."); return; }
 
-                <!-- Tab 1: Customer Vouchers List -->
-                <div id="gvrAdmTabVouchers" class="space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="font-extrabold text-emerald-900">Total Vouchers: <span id="gvrVoucherCount" class="text-orange-600">0</span></span>
-                        <button type="button" onclick="gvrExportVouchersCsv()" class="bg-emerald-50 text-emerald-800 border border-emerald-300 font-bold px-2.5 py-1 rounded-lg text-[11px]">⬇️ Export CSV</button>
-                    </div>
-                    <input type="text" id="gvrVoucherSearch" oninput="gvrRenderVoucherList()" placeholder="Search by name, mobile, or coupon..." class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs" />
-                    <div id="gvrVoucherListBox" class="max-h-64 overflow-y-auto space-y-1.5 pr-1">
-                        <div class="text-slate-400 text-center py-4">Loading vouchers...</div>
-                    </div>
-                </div>
+      const p = getActivePkg();
+      const token = "PGL-2027-" + Math.floor(1000 + Math.random() * 9000);
+      const kitTotal = p.price * qty;
+      const grand = kitTotal + donation;
 
-                <!-- Tab 2: Edit Offer & Prizes -->
-                <div id="gvrAdmTabOffer" class="hidden space-y-2.5">
-                    <div class="space-y-1.5">
-                        <label class="block font-bold text-slate-700">Festival Offer Badge:</label>
-                        <input type="text" id="admEditBadge" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 font-semibold" />
-                    </div>
-                    <div class="grid grid-cols-3 gap-2">
-                        <div class="col-span-2">
-                            <label class="block font-bold text-slate-700">Main Title:</label>
-                            <input type="text" id="admEditTitle" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 font-semibold" />
-                        </div>
-                        <div>
-                            <label class="block font-bold text-slate-700">Fee (₹):</label>
-                            <input type="number" id="admEditFee" min="1" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 font-semibold" />
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block font-bold text-slate-700">Payment Gateway Link (Razorpay / Cashfree):</label>
-                        <input type="url" id="admEditPgLink" placeholder="https://rzp.io/l/your-link" class="w-full rounded-xl border border-emerald-300 bg-emerald-50/40 px-3 py-1.5 font-bold text-slate-900" />
-                        <p class="text-[10px] text-slate-500 mt-0.5">Redirect URL in Razorpay: <code>https://gvrmart.fixrservice.in/</code></p>
-                    </div>
-                    <div>
-                        <label class="block font-bold text-slate-700">Offer Description:</label>
-                        <textarea id="admEditDesc" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 font-semibold"></textarea>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-200">
-                        <div><label class="font-bold text-slate-700">1st Prize:</label><input type="text" id="admEditP1" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" /></div>
-                        <div><label class="font-bold text-slate-700">2nd Prize:</label><input type="text" id="admEditP2" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" /></div>
-                        <div><label class="font-bold text-slate-700">3rd Prize:</label><input type="text" id="admEditP3" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" /></div>
-                        <div><label class="font-bold text-slate-700">4th Prize:</label><input type="text" id="admEditP4" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" /></div>
-                        <div class="col-span-2"><label class="font-bold text-slate-700">5th Prize:</label><input type="text" id="admEditP5" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" /></div>
-                    </div>
-                    <div class="flex gap-2">
-                        <button type="button" onclick="gvrSaveOfferChanges()" class="flex-1 gvr-btn-orange font-black py-2.5 rounded-xl shadow">✅ Save &amp; Update Box</button>
-                        <button type="button" onclick="gvrResetOfferDefault()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-2.5 rounded-xl">Reset</button>
-                    </div>
-                </div>
+      const upiUrl = "upi://pay?pa=" + encodeURIComponent(cfg.upiId) +
+        "&pn=" + encodeURIComponent(cfg.upiName) +
+        "&am=" + encodeURIComponent(String(grand)) +
+        "&cu=INR" +
+        "&tn=" + encodeURIComponent("Pongal " + token);
 
-                <!-- Tab 3: Change Admin Password -->
-                <div id="gvrAdmTabPass" class="hidden space-y-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200">
-                    <div class="font-extrabold text-emerald-900">🔑 Change Admin Password</div>
-                    <input type="password" id="gvrOldPass" placeholder="Current password" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 bg-white" />
-                    <input type="password" id="gvrNewPass" placeholder="New password (min 4 chars)" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 bg-white" />
-                    <button type="button" onclick="gvrUpdatePassword()" class="w-full gvr-btn-green font-black py-2 rounded-lg">Update Password</button>
-                </div>
-            </div>
-        </div>
-    </div>
+      const qrImg = document.getElementById("upiQrImg");
+      if (cfg.customQrDataUrl) {
+        qrImg.src = cfg.customQrDataUrl;
+      } else {
+        qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=" + encodeURIComponent(upiUrl);
+      }
 
-    <script id="gvrAdminEditorScript">
-    (function () {
-        const OFFER_KEY = "gvr_offer_cfg_v1";
-        const PASS_KEY = "gvr_admin_pass_hash_v1";
-        const DEFAULT_PASS_HASH = "07934b8cacc83dfa4338087eaa8c5811a591c3ab54fa3da27e7f23b36f0f9eae";
-        let gvrUnlocked = false;
-        let gvrDb = null;
+      document.getElementById("tokenIdText").textContent = "✅ டோக்கன் தயார்: " + token;
+      document.getElementById("qrAmtText").textContent = "₹" + grand;
+      document.getElementById("qrPayeeLabel").textContent = cfg.upiName;
+      document.getElementById("qrUpiIdText").textContent = cfg.upiId;
+      document.getElementById("btnPayUpiApp").href = upiUrl;
 
-        try {
-            if (typeof firebase !== "undefined") {
-                const fbCfg = {
-                    apiKey: "AIzaSyAih1tYCcz9cEQSTy1HzqDJFcWECZfGv04",
-                    authDomain: "gvrmart.firebaseapp.com",
-                    projectId: "gvrmart",
-                    storageBucket: "gvrmart.firebasestorage.app",
-                    messagingSenderId: "643069476712",
-                    appId: "1:643069476712:web:18de7744cc1edf30aca0dd",
-                    measurementId: "G-WTP1DVJBE5"
-                };
-                const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(fbCfg);
-                gvrDb = firebase.firestore(app);
-            }
-        } catch (_) {}
+      const msg = [
+        "🌾 *கோவில் கூட்டுப் பொங்கல் 2027 — முன்பதிவு*",
+        "டோக்கன் எண்: *" + token + "*",
+        "கோவில்: " + cfg.templeName,
+        "பெயர்: " + name,
+        "மொபைல்: " + phone,
+        "கிட்: " + p.label + " × " + qty + " = ₹" + kitTotal,
+        "கோவில் அன்பு நன்கொடை (Optional): ₹" + donation,
+        "*மொத்தத் தொகை: ₹" + grand + "*",
+        "UPI ID: " + cfg.upiId
+      ].join("\n");
 
-        const DEFAULTS = {
-            badge: "🪔 பொங்கல் குலுக்கல் பரிசு • PONGAL SPECIAL",
-            title: "MEGA PRIZES VOUCHER",
-            fee: "50",
-            pgLink: "",
-            desc: "ஒரு சிறிய முயற்சி... உங்களுக்கு ஒரு பெரிய Surprise! உங்கள் ₹50 GVR Mart Store Voucher பெற்று, பொங்கல் குலுக்கல் பரிசு (Top 5 Mega Prizes) வெல்லும் வாய்ப்பைப் பெறுங்கள்!",
-            p1: "Actress Devayani",
-            p2: "2 Gram Gold Coin",
-            p3: "Worth ₹15,000",
-            p4: "₹10,000",
-            p5: "₹5,000"
-        };
+      lastWaUrl = "https://wa.me/" + cfg.whatsappNumber + "?text=" + encodeURIComponent(msg);
+      document.getElementById("tokenSummaryText").textContent = msg.replace(/\*/g, "");
+      const panel = document.getElementById("paymentPanel");
+      panel.classList.add("show");
+      panel.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
 
-        async function sha256Hex(txt) {
-            const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt));
-            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-        }
+    document.getElementById("btnCopyUpi").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(cfg.upiId);
+        document.getElementById("btnCopyUpi").textContent = "Copied!";
+        setTimeout(() => { document.getElementById("btnCopyUpi").textContent = "Copy"; }, 1800);
+      } catch (_) {
+        alert("UPI ID: " + cfg.upiId);
+      }
+    });
 
-        function getOfferCfg() {
-            try {
-                const saved = JSON.parse(localStorage.getItem(OFFER_KEY) || "null");
-                return saved ? { ...DEFAULTS, ...saved } : { ...DEFAULTS };
-            } catch (_) { return { ...DEFAULTS }; }
-        }
-        window.gvrGetOfferConfig = getOfferCfg;
+    document.getElementById("btnOpenWa").addEventListener("click", () => {
+      if (lastWaUrl) window.open(lastWaUrl, "_blank");
+    });
 
-        function applyOfferCfg(cfgOverride) {
-            const c = cfgOverride ? { ...DEFAULTS, ...cfgOverride } : getOfferCfg();
-            const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-            set("gvrOfferBadge", c.badge);
-            set("gvrOfferTitle", c.title);
-            set("gvrHeroFee", c.fee);
-            set("gvrFormFee", "₹" + c.fee);
-            set("gvrOfferDesc", c.desc);
-            set("gvrPrize1Text", c.p1);
-            set("gvrPrize2Text", c.p2);
-            set("gvrPrize3Text", c.p3);
-            set("gvrPrize4Text", c.p4);
-            set("gvrPrize5Text", c.p5);
-        }
+    document.getElementById("btnSponsorWa").addEventListener("click", () => {
+      const sMsg = "வணக்கம்! கோவில் கூட்டுப் பொங்கல் 2027 விழாவில் என் கடைக்கு Sponsor விளம்பரம் கொடுக்க விவரம் தேவை.";
+      window.open("https://wa.me/" + cfg.whatsappNumber + "?text=" + encodeURIComponent(sMsg), "_blank");
+    });
 
-        function subscribeLiveOffer() {
-            if (!gvrDb) return;
-            try {
-                gvrDb.collection("gvr_mart_config").doc("live_offer").onSnapshot(doc => {
-                    if (doc && doc.exists) {
-                        const data = doc.data();
-                        if (data) {
-                            try { localStorage.setItem(OFFER_KEY, JSON.stringify(data)); } catch (_) {}
-                            applyOfferCfg(data);
-                        }
-                    }
-                }, () => {});
-                gvrDb.collection("gvr_mart_config").doc("admin_auth").onSnapshot(doc => {
-                    if (doc && doc.exists) {
-                        const data = doc.data();
-                        if (data && data.passHash) {
-                            try { localStorage.setItem(PASS_KEY, data.passHash); } catch (_) {}
-                        }
-                    }
-                }, () => {});
-            } catch (_) {}
-        }
+    // ======= ADMIN PANEL LOGIC =======
+    const adminModal = document.getElementById("adminModal");
+    const adminPinGate = document.getElementById("adminPinGate");
+    const adminFormWrap = document.getElementById("adminFormWrap");
 
-        async function getActivePassHash() {
-            if (gvrDb) {
-                try {
-                    const doc = await gvrDb.collection("gvr_mart_config").doc("admin_auth").get();
-                    if (doc && doc.exists && doc.data()?.passHash) {
-                        const h = doc.data().passHash;
-                        try { localStorage.setItem(PASS_KEY, h); } catch (_) {}
-                        return h;
-                    }
-                } catch (_) {}
-            }
-            return localStorage.getItem(PASS_KEY) || DEFAULT_PASS_HASH;
-        }
+    function openAdminModal() {
+      adminPinGate.style.display = "block";
+      adminFormWrap.style.display = "none";
+      document.getElementById("adminPinInput").value = "";
+      adminModal.classList.add("open");
+    }
 
-        function showAdmView(unlocked) {
-            gvrUnlocked = unlocked;
-            document.getElementById("gvrAdmLoginBox")?.classList.toggle("hidden", unlocked);
-            document.getElementById("gvrAdmEditBox")?.classList.toggle("hidden", !unlocked);
-            document.getElementById("gvrAdmLogoutBtn")?.classList.toggle("hidden", !unlocked);
-            if (unlocked) {
-                const c = getOfferCfg();
-                document.getElementById("admEditBadge").value = c.badge;
-                document.getElementById("admEditTitle").value = c.title;
-                document.getElementById("admEditFee").value = c.fee;
-                document.getElementById("admEditPgLink").value = c.pgLink || "";
-                document.getElementById("admEditDesc").value = c.desc;
-                document.getElementById("admEditP1").value = c.p1;
-                document.getElementById("admEditP2").value = c.p2;
-                document.getElementById("admEditP3").value = c.p3;
-                document.getElementById("admEditP4").value = c.p4;
-                document.getElementById("admEditP5").value = c.p5;
-                gvrSwitchAdmTab("vouchers");
-            }
-        }
+    function populateAdminFields() {
+      document.getElementById("admOffer").value = cfg.offerBanner;
+      document.getElementById("admTemple").value = cfg.templeName;
+      document.getElementById("admDate").value = cfg.eventDateText;
+      document.getElementById("admLastDate").value = cfg.lastDateText;
+      document.getElementById("admClayPrice").value = cfg.clayPrice;
+      document.getElementById("admClayMrp").value = cfg.clayMrp;
+      document.getElementById("admBrassPrice").value = cfg.brassPrice;
+      document.getElementById("admBrassMrp").value = cfg.brassMrp;
+      document.getElementById("admTotalSlots").value = cfg.totalSlots;
+      document.getElementById("admBookedSlots").value = cfg.bookedSlots;
+      document.getElementById("admUpiId").value = cfg.upiId;
+      document.getElementById("admUpiName").value = cfg.upiName;
+      document.getElementById("admWhatsapp").value = cfg.whatsappNumber;
+      document.getElementById("admPin").value = cfg.adminPin;
+      document.getElementById("admSponsorDesc").value = cfg.sponsorDesc;
+      pendingCustomQr = cfg.customQrDataUrl || "";
+      updateQrThumb();
+    }
 
-        window.gvrOpenAdminModal = function () {
-            showAdmView(false);
-            const m = document.getElementById("gvrAdminModal");
-            if (m) { m.classList.remove("hidden"); m.classList.add("flex"); }
-        };
-        window.gvrCloseAdminModal = function () {
-            gvrUnlocked = false;
-            const inp = document.getElementById("gvrAdmPassInput");
-            if (inp) inp.value = "";
-            const m = document.getElementById("gvrAdminModal");
-            if (m) { m.classList.add("hidden"); m.classList.remove("flex"); }
-        };
-        window.gvrLockAdmin = function () {
-            showAdmView(false);
-        };
-        window.gvrUnlockAdmin = async function () {
-            const entered = (document.getElementById("gvrAdmPassInput")?.value || "").trim();
-            if (!entered) return alert("Please enter Admin Password.");
-            const saved = await getActivePassHash();
-            if ((await sha256Hex(entered)) !== saved) return alert("Wrong password!");
-            document.getElementById("gvrAdmPassInput").value = "";
-            showAdmView(true);
-        };
-        window.gvrSaveOfferChanges = async function () {
-            const rawPg = (document.getElementById("admEditPgLink")?.value || "").trim();
-            if (rawPg && !/^https?:\/\//i.test(rawPg)) {
-                return alert("Payment Gateway Link must start with https:// (e.g. https://rzp.io/...)");
-            }
-            const cfg = {
-                badge: document.getElementById("admEditBadge").value.trim() || DEFAULTS.badge,
-                title: document.getElementById("admEditTitle").value.trim() || DEFAULTS.title,
-                fee: String(Number(document.getElementById("admEditFee").value) || 50),
-                pgLink: rawPg,
-                desc: document.getElementById("admEditDesc").value.trim() || DEFAULTS.desc,
-                p1: document.getElementById("admEditP1").value.trim() || DEFAULTS.p1,
-                p2: document.getElementById("admEditP2").value.trim() || DEFAULTS.p2,
-                p3: document.getElementById("admEditP3").value.trim() || DEFAULTS.p3,
-                p4: document.getElementById("admEditP4").value.trim() || DEFAULTS.p4,
-                p5: document.getElementById("admEditP5").value.trim() || DEFAULTS.p5,
-                updatedAt: new Date().toISOString()
-            };
-            localStorage.setItem(OFFER_KEY, JSON.stringify(cfg));
-            applyOfferCfg(cfg);
-            let cloudOk = false;
-            if (gvrDb) {
-                try {
-                    await gvrDb.collection("gvr_mart_config").doc("live_offer").set(cfg);
-                    cloudOk = true;
-                } catch (err) {
-                    alert("Saved locally! Note: Firebase Firestore permission denied — allow 'gvr_mart_config' in gvrmart Firestore Rules for all-device live sync.");
-                }
-            }
-            gvrCloseAdminModal();
-            if (cloudOk) alert("✅ Live Offer & Prizes Updated for ALL Users via Firebase!");
-        };
-        window.gvrResetOfferDefault = async function () {
-            localStorage.removeItem(OFFER_KEY);
-            applyOfferCfg(DEFAULTS);
-            if (gvrDb) {
-                try { await gvrDb.collection("gvr_mart_config").doc("live_offer").set(DEFAULTS); } catch (_) {}
-            }
-            showAdmView(true);
-        };
-        window.gvrUpdatePassword = async function () {
-            const oldP = (document.getElementById("gvrOldPass")?.value || "").trim();
-            const newP = (document.getElementById("gvrNewPass")?.value || "").trim();
-            const saved = await getActivePassHash();
-            if ((await sha256Hex(oldP)) !== saved) return alert("Current password is incorrect.");
-            if (newP.length < 4) return alert("New password must be at least 4 characters.");
-            const newHash = await sha256Hex(newP);
-            localStorage.setItem(PASS_KEY, newHash);
-            let cloudOk = false;
-            if (gvrDb) {
-                try {
-                    await gvrDb.collection("gvr_mart_config").doc("admin_auth").set({
-                        passHash: newHash,
-                        updatedAt: new Date().toISOString()
-                    });
-                    cloudOk = true;
-                } catch (_) {}
-            }
-            document.getElementById("gvrOldPass").value = "";
-            document.getElementById("gvrNewPass").value = "";
-            document.getElementById("gvrAdmChgPass")?.classList.add("hidden");
-            alert(cloudOk ? "✅ Admin password updated LIVE for ALL devices!" : "✅ Admin password updated locally!");
-        };
+    function updateQrThumb() {
+      const thumb = document.getElementById("admQrPreview");
+      const clearBtn = document.getElementById("btnClearCustomQr");
+      if (pendingCustomQr) {
+        thumb.src = pendingCustomQr;
+        thumb.style.display = "block";
+        clearBtn.style.display = "inline-block";
+      } else {
+        thumb.style.display = "none";
+        clearBtn.style.display = "none";
+      }
+    }
 
-        let gvrVouchersCache = [];
-        const VOUCHER_LOCAL_KEY = "gvr_vouchers_local_v1";
+    document.getElementById("btnOpenAdminTop").addEventListener("click", openAdminModal);
+    document.getElementById("btnOpenAdminFoot").addEventListener("click", openAdminModal);
+    document.getElementById("btnCloseAdmin").addEventListener("click", () => adminModal.classList.remove("open"));
 
-        window.gvrSaveVoucherToCloud = async function (entry) {
-            try {
-                const localArr = JSON.parse(localStorage.getItem(VOUCHER_LOCAL_KEY) || "[]");
-                localArr.unshift(entry);
-                localStorage.setItem(VOUCHER_LOCAL_KEY, JSON.stringify(localArr.slice(0, 200)));
-            } catch (_) {}
-            if (gvrDb) {
-                try {
-                    await gvrDb.collection("gvr_mart_vouchers").doc(entry.coupon).set(entry);
-                } catch (_) {}
-            }
-        };
+    document.getElementById("btnUnlockAdmin").addEventListener("click", () => {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (pin === String(cfg.adminPin)) {
+        adminPinGate.style.display = "none";
+        adminFormWrap.style.display = "block";
+        populateAdminFields();
+      } else {
+        alert("தவறான PIN! (Test PIN: " + cfg.adminPin + ")");
+      }
+    });
 
-        window.gvrSwitchAdmTab = function (tab) {
-            const tabs = { vouchers: "gvrAdmTabVouchers", offer: "gvrAdmTabOffer", pass: "gvrAdmTabPass" };
-            const btns = { vouchers: "gvrTabBtnVouchers", offer: "gvrTabBtnOffer", pass: "gvrTabBtnPass" };
-            Object.keys(tabs).forEach(k => {
-                document.getElementById(tabs[k])?.classList.toggle("hidden", k !== tab);
-                const b = document.getElementById(btns[k]);
-                if (b) {
-                    b.className = (k === tab) ? "gvr-btn-green py-2 rounded-lg" : "bg-white text-slate-700 py-2 rounded-lg";
-                }
-            });
-            if (tab === "vouchers") loadAndRenderVouchers();
-        };
+    document.getElementById("admCustomQrFile").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingCustomQr = String(reader.result || "");
+        updateQrThumb();
+      };
+      reader.readAsDataURL(file);
+    });
 
-        async function loadAndRenderVouchers() {
-            let list = [];
-            try { list = JSON.parse(localStorage.getItem(VOUCHER_LOCAL_KEY) || "[]"); } catch (_) {}
-            if (gvrDb) {
-                try {
-                    const snap = await gvrDb.collection("gvr_mart_vouchers").orderBy("createdAt", "desc").limit(200).get();
-                    const cloud = [];
-                    snap.forEach(d => cloud.push(d.data()));
-                    if (cloud.length) list = cloud;
-                } catch (_) {}
-            }
-            gvrVouchersCache = list;
-            window.gvrRenderVoucherList();
-        }
+    document.getElementById("btnClearCustomQr").addEventListener("click", () => {
+      pendingCustomQr = "";
+      document.getElementById("admCustomQrFile").value = "";
+      updateQrThumb();
+    });
 
-        window.gvrRenderVoucherList = function () {
-            const box = document.getElementById("gvrVoucherListBox");
-            const cnt = document.getElementById("gvrVoucherCount");
-            const q = (document.getElementById("gvrVoucherSearch")?.value || "").trim().toLowerCase();
-            const filtered = gvrVouchersCache.filter(v => !q || `${v.name} ${v.phone} ${v.coupon} ${v.utr}`.toLowerCase().includes(q));
-            if (cnt) cnt.textContent = String(gvrVouchersCache.length);
-            if (!box) return;
-            if (!filtered.length) {
-                box.innerHTML = `<div class="text-slate-400 text-center py-4">No vouchers found yet.</div>`;
-                return;
-            }
-            const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-            box.innerHTML = filtered.map(v => `
-                <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-2.5 flex items-center justify-between gap-2 text-[11px]">
-                    <div class="min-w-0">
-                        <div class="font-black text-emerald-900 truncate">${esc(v.coupon)} • <span class="text-orange-700">${esc(v.name)}</span></div>
-                        <div class="text-slate-600 truncate">📱 ${esc(v.phone)} | Ref: ${esc(v.utr || "-")}</div>
-                    </div>
-                    <div class="text-[10px] text-slate-500 shrink-0">${esc((v.date || "").split(",")[0])}</div>
-                </div>
-            `).join("");
-        };
+    function readAdminToCfg() {
+      cfg = Object.assign({}, cfg, {
+        offerBanner: document.getElementById("admOffer").value.trim() || DEFAULT_CONFIG.offerBanner,
+        templeName: document.getElementById("admTemple").value.trim() || DEFAULT_CONFIG.templeName,
+        eventDateText: document.getElementById("admDate").value.trim() || DEFAULT_CONFIG.eventDateText,
+        lastDateText: document.getElementById("admLastDate").value.trim() || DEFAULT_CONFIG.lastDateText,
+        clayPrice: Math.max(1, Number(document.getElementById("admClayPrice").value) || 499),
+        clayMrp: Math.max(0, Number(document.getElementById("admClayMrp").value) || 0),
+        brassPrice: Math.max(1, Number(document.getElementById("admBrassPrice").value) || 999),
+        brassMrp: Math.max(0, Number(document.getElementById("admBrassMrp").value) || 0),
+        totalSlots: Math.max(1, Number(document.getElementById("admTotalSlots").value) || 100),
+        bookedSlots: Math.max(0, Number(document.getElementById("admBookedSlots").value) || 0),
+        upiId: document.getElementById("admUpiId").value.trim() || DEFAULT_CONFIG.upiId,
+        upiName: document.getElementById("admUpiName").value.trim() || DEFAULT_CONFIG.upiName,
+        customQrDataUrl: pendingCustomQr,
+        whatsappNumber: document.getElementById("admWhatsapp").value.trim().replace(/\D/g, "") || DEFAULT_CONFIG.whatsappNumber,
+        adminPin: document.getElementById("admPin").value.trim() || "2027",
+        sponsorDesc: document.getElementById("admSponsorDesc").value.trim() || DEFAULT_CONFIG.sponsorDesc
+      });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg)); } catch (_) {}
+      applyConfigToUI();
+    }
 
-        window.gvrExportVouchersCsv = function () {
-            if (!gvrVouchersCache.length) return alert("No vouchers to export.");
-            const rows = [["Coupon", "Name", "Mobile", "UTR/Ref", "Date"]];
-            gvrVouchersCache.forEach(v => rows.push([v.coupon, v.name, v.phone, v.utr || "", v.date || ""]));
-            const csv = rows.map(r => r.map(x => `"${String(x || "").replace(/"/g, '""')}"`).join(",")).join("\n");
-            const a = document.createElement("a");
-            a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
-            a.download = "GVR_Mart_Vouchers.csv";
-            a.click();
-        };
+    document.getElementById("btnSaveAdmin").addEventListener("click", () => {
+      readAdminToCfg();
+      adminModal.classList.remove("open");
+      alert("✅ மாற்றங்கள் சேமிக்கப்பட்டது!");
+    });
 
-        document.addEventListener("DOMContentLoaded", () => { applyOfferCfg(); subscribeLiveOffer(); });
-        if (document.readyState !== "loading") { applyOfferCfg(); subscribeLiveOffer(); }
-    })();
-    </script>
+    document.getElementById("btnExportHtml").addEventListener("click", () => {
+      readAdminToCfg();
+      const currentDoc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const replacement = "// === DEFAULT_CONFIG_START ===\n    const DEFAULT_CONFIG = " +
+        JSON.stringify(cfg, null, 2) + ";\n    // === DEFAULT_CONFIG_END ===";
+      const updatedHtml = currentDoc.replace(
+        /\/\/ === DEFAULT_CONFIG_START ===[\s\S]*?\/\/ === DEFAULT_CONFIG_END ===/,
+        replacement
+      );
+      const blob = new Blob([updatedHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
 
-    <!-- ==================== GVR MART COMPLIANCE POLICY MODAL ==================== -->
-    <div id="gvrPolicyModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm items-center justify-center p-4">
-        <div class="bg-white text-slate-900 rounded-3xl max-w-lg w-full p-5 space-y-3 shadow-2xl border-2 border-emerald-600 text-xs max-h-[85vh] overflow-y-auto">
-            <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-                <h3 id="gvrPolicyTitle" class="text-base font-black text-emerald-900">GVR Mart Policies</h3>
-                <button type="button" onclick="gvrClosePolicyModal()" class="text-slate-500 hover:text-slate-900 font-bold text-base px-1">✕</button>
-            </div>
-            <div id="gvrPolicyBody" class="space-y-2.5 text-slate-700 leading-relaxed"></div>
-            <button type="button" onclick="gvrClosePolicyModal()" class="w-full gvr-btn-green font-black py-2.5 rounded-xl">Close</button>
-        </div>
-    </div>
-    <script id="gvrPolicyScript">
-    (function () {
-        const POLICIES = {
-            terms: {
-                title: "Terms & Conditions — GVR MART",
-                body: `<p><strong>1. Promotional Store Voucher:</strong> GVR MART offers a ₹50 promotional store voucher for fresh grocery and household purchases, along with eligibility in the GVR MART Pongal Promotional Draw (Top 5 Mega Prizes).</p>
-                       <p><strong>2. Verification:</strong> Only verified payments (via official Payment Gateway or verified Door-to-Door store cash collection) qualify for official voucher confirmation.</p>
-                       <p><strong>3. Store Rights:</strong> GVR MART reserves the right to verify customer mobile numbers, delivery addresses, and transaction IDs before prize or voucher redemption.</p>`
-            },
-            privacy: {
-                title: "Privacy Policy — GVR MART",
-                body: `<p><strong>Data Collected:</strong> We collect your Name, 10-digit Mobile Number, and optional Delivery Address solely to issue your GVR MART voucher receipt and coordinate store or door-to-door service.</p>
-                       <p><strong>Payment Security:</strong> All online payments are processed securely by authorized PCI-DSS compliant payment partners (Cashfree / UPI). GVR MART does not store your card, PIN, or banking passwords.</p>
-                       <p><strong>No Third-Party Sale:</strong> Your personal contact details are never sold or rented to third parties.</p>`
-            },
-            refund: {
-                title: "Refund & Cancellation Policy — GVR MART",
-                body: `<p><strong>Duplicate or Failed Online Payments:</strong> If ₹50 is debited from your account for a failed or duplicate transaction without voucher generation, it will be automatically refunded to your source bank/UPI account within <strong>5–7 business days</strong>.</p>
-                       <p><strong>Cancellation:</strong> Door-to-Door cash collection requests can be cancelled anytime before payment collection by messaging WhatsApp <strong>94444 90414</strong>. Once a promotional store voucher is issued and verified, it is redeemable against store products and non-refundable in cash.</p>`
-            },
-            contact: {
-                title: "Contact Us — GVR MART",
-                body: `<p><strong>Business Name:</strong> GVR MART (Fresh Delivery &amp; Farmer Support)</p>
-                       <p><strong>Website:</strong> <a href="https://gvrmart.fixrservice.in/" class="text-emerald-700 underline font-bold">https://gvrmart.fixrservice.in/</a></p>
-                       <p><strong>WhatsApp &amp; Phone Support:</strong> <a href="https://wa.me/919444490414" class="text-emerald-700 underline font-bold">+91 94444 90414</a></p>
-                       <p><strong>Support Email:</strong> <a href="mailto:support@fixrservice.in" class="text-emerald-700 underline font-bold">support@fixrservice.in</a></p>
-                       <p><strong>Location:</strong> Tamil Nadu, India</p>`
-            }
-        };
-        window.gvrOpenPolicyModal = function (key) {
-            const p = POLICIES[key] || POLICIES.terms;
-            document.getElementById("gvrPolicyTitle").textContent = p.title;
-            document.getElementById("gvrPolicyBody").innerHTML = p.body;
-            const m = document.getElementById("gvrPolicyModal");
-            if (m) { m.classList.remove("hidden"); m.classList.add("flex"); }
-        };
-        window.gvrClosePolicyModal = function () {
-            const m = document.getElementById("gvrPolicyModal");
-            if (m) { m.classList.add("hidden"); m.classList.remove("flex"); }
-        };
-    })();
-    </script>
+    document.getElementById("btnResetAdmin").addEventListener("click", () => {
+      if (!confirm("Default செட்டிங்ஸுக்கு மாற்றவா?")) return;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      cfg = Object.assign({}, DEFAULT_CONFIG);
+      pendingCustomQr = "";
+      populateAdminFields();
+      applyConfigToUI();
+    });
+
+    applyConfigToUI();
+  </script>
 </body>
+</html>
